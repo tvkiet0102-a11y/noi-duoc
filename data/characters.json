@@ -1,0 +1,95 @@
+{
+  "_ghi_chu": "Character sheet của bộ nhân vật. Phần ngoại hình/màu nằm trong CAST ở src/illus.js; file này mô tả vai trò và cách thể hiện để các hình sau giữ được tính liên tục. Danh sách chương xuất hiện được tính tự động khi chạy tools/illus_export.js.",
+  "style_rules": [
+    "Cùng một khung người: đầu tròn, thân chữ nhật bo góc, tay là nét dày có bàn tay tròn, chân ngắn. Chỉ khác màu áo, tóc, da, kính, váy.",
+    "Nét viền mực mận đậm (#3b2b3d), dày 2 đơn vị cho hình lớn, 1,5 cho chi tiết nhỏ; góc bo tròn.",
+    "Tô màu phẳng, không chuyển sắc, chỉ có một dải sàn tối nhẹ ở đáy làm bóng.",
+    "Mắt là hai chấm; miệng đổi để diễn tả cảm xúc. Không dùng bóng đổ phức tạp.",
+    "Mỗi hình một điểm tập trung; nền một màu nhạt chọn từ bảng màu; không có chữ trong hình.",
+    "Dấu hiệu luôn đi kèm hình dạng, không chỉ dựa vào màu: tick = dấu ✓ trong bong bóng, sai = dấu ✕, hỏi = dấu ?, đúng chỗ = vòng nét liền."
+  ],
+  "characters": [
+    {
+      "id": "lan", "name": "Lan", "role": "Nhân vật chính, người học tiếng Anh",
+      "appearance": "Tóc đen dài, da màu mật ong, không đeo kính.",
+      "outfit": "Áo len màu bạc hà, quần mận xám. Khi muốn nhấn mạnh “tôi” (gia đình) chuyển sang áo vàng.",
+      "personality": "Chăm chỉ, hơi ngại nhưng luôn cố gắng; hay hỏi lại khi chưa hiểu.",
+      "expressions": "Cười nhẹ là mặc định; vui (mắt cong) khi làm được; ngáp khi mệt; nhíu mày khi chưa hiểu.",
+      "signature": "Áo bạc hà. Là người học nên luôn ở giữa hoặc bên trái cảnh, ngôi sao nhỏ trên đầu khi hình nói về “tôi”.",
+      "settings": "Nhà, lớp học, quán cà phê, buổi gặp mặt, thành phố."
+    },
+    {
+      "id": "anna", "name": "Anna", "role": "Bạn nói tiếng Anh, người hướng dẫn thân thiện",
+      "appearance": "Tóc vàng nâu búi cao, da sáng.",
+      "outfit": "Áo màu mận, quần xám tím.",
+      "personality": "Kiên nhẫn, vui vẻ, nói rõ và chậm khi cần.",
+      "expressions": "Mỉm cười, giơ tay chào, chỉ tay vào vật được hỏi.",
+      "signature": "Búi tóc và áo mận. Hay đứng cạnh bảng, quầy tiếp tân.",
+      "settings": "Lớp học, quầy lễ tân, quán cà phê, buổi gặp mặt."
+    },
+    {
+      "id": "tom", "name": "Tom", "role": "Đồng nghiệp, hàng xóm",
+      "appearance": "Tóc nâu ngắn, da sáng.",
+      "outfit": "Áo vàng, quần xanh xám.",
+      "personality": "Cởi mở, hài hước nhẹ.",
+      "expressions": "Cười tươi, giơ tay chào.",
+      "signature": "Áo vàng. Khi cần ông (lớn tuổi) đổi sang tóc bạc, kính tròn.",
+      "settings": "Nơi làm việc, buổi gặp mặt, gia đình (vai ông)."
+    },
+    {
+      "id": "minh", "name": "Minh", "role": "Bạn học, anh em trong gia đình",
+      "appearance": "Tóc đen ngắn, da màu mật ong.",
+      "outfit": "Áo xanh trời, quần xám tím.",
+      "personality": "Điềm tĩnh, hay giúp bạn.",
+      "expressions": "Cười mỉm, ngạc nhiên, gật đầu.",
+      "signature": "Áo xanh trời.",
+      "settings": "Trường học, gia đình, quán cà phê."
+    },
+    {
+      "id": "mai", "name": "Mai", "role": "Chị gái của Lan, hay giới thiệu gia đình",
+      "appearance": "Tóc đen dài, kính tròn.",
+      "outfit": "Áo san hô, quần mận xám.",
+      "personality": "Dịu dàng, quan tâm người khác.",
+      "expressions": "Cười hiền, hơi ngại khi gặp người lạ.",
+      "signature": "Kính tròn và áo san hô.",
+      "settings": "Nhà, ảnh gia đình."
+    },
+    {
+      "id": "ben", "name": "Ben", "role": "Người lớn trong gia đình (bố), người làm việc văn phòng",
+      "appearance": "Tóc đen ngắn, da nâu vừa.",
+      "outfit": "Áo xanh tím nhạt hoặc xanh lá, quần xám tím.",
+      "personality": "Vững vàng, nói chuyện chậm rãi.",
+      "expressions": "Cười nhẹ, khoanh tay chờ đợi.",
+      "signature": "Dáng cao hơn Lan một chút.",
+      "settings": "Gia đình, văn phòng, thành phố."
+    },
+    {
+      "id": "kim", "name": "Kim", "role": "Bạn mới, hay đặt câu hỏi",
+      "appearance": "Tóc nâu dài, da sáng.",
+      "outfit": "Áo xanh ngọc, quần xám tím.",
+      "personality": "Tò mò, dễ làm quen.",
+      "expressions": "Ngạc nhiên, hào hứng.",
+      "signature": "Áo xanh ngọc đậm hơn áo của Lan.",
+      "settings": "Buổi gặp mặt, quán cà phê."
+    },
+    {
+      "id": "sara", "name": "Sara", "role": "Người mẹ, người lớn trong gia đình",
+      "appearance": "Tóc đen dài, da nâu đậm.",
+      "outfit": "Váy hoặc áo san hô.",
+      "personality": "Ấm áp, chu đáo.",
+      "expressions": "Mỉm cười, ôm vai con.",
+      "signature": "Váy san hô.",
+      "settings": "Nhà, gia đình, ảnh gia đình."
+    },
+    {
+      "id": "kid", "name": "Bé", "role": "Em nhỏ trong gia đình, trẻ con trong cảnh đời thường",
+      "appearance": "Tóc đen ngắn, da màu mật ong, dáng nhỏ.",
+      "outfit": "Áo vàng, quần xanh xám.",
+      "personality": "Tò mò, hay cười.",
+      "expressions": "Cười, giơ tay.",
+      "signature": "Chiều cao thấp hơn mọi người lớn.",
+      "settings": "Gia đình, nhà, ảnh gia đình."
+    }
+  ],
+  "diversity_notes": "Bộ nhân vật có nhiều tông da, kiểu tóc và độ tuổi. Nghề nghiệp, giới tính và quốc tịch không gắn cố định với ngoại hình: ví dụ Anna, Tom, Ben, Sara đều xuất hiện ở lớp học, văn phòng và gia đình. Khi thêm nhân vật mới, tránh gán một nghề hoặc một quốc tịch cho một kiểu ngoại hình."
+}

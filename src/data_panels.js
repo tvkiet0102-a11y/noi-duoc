@@ -1,0 +1,11 @@
+/* Dữ liệu cho các bảng tra cứu có audio: chữ cái, số, thứ, tháng... */
+var PANELS = {
+  // [chữ cái, cách đọc tên chữ cái viết bằng chữ để Kokoro đọc]
+  alphabet: [['A', 'ay'], ['B', 'bee'], ['C', 'see'], ['D', 'dee'], ['E', 'ee'], ['F', 'eff'], ['G', 'jee'], ['H', 'aitch'], ['I', 'eye'], ['J', 'jay'], ['K', 'kay'], ['L', 'el'], ['M', 'em'], ['N', 'en'], ['O', 'oh'], ['P', 'pee'], ['Q', 'cue'], ['R', 'are'], ['S', 'ess'], ['T', 'tee'], ['U', 'you'], ['V', 'vee'], ['W', 'double you'], ['X', 'ex'], ['Y', 'why'], ['Z', 'zee']],
+  numbers: [['0', 'zero'], ['1', 'one'], ['2', 'two'], ['3', 'three'], ['4', 'four'], ['5', 'five'], ['6', 'six'], ['7', 'seven'], ['8', 'eight'], ['9', 'nine'], ['10', 'ten'], ['11', 'eleven'], ['12', 'twelve'], ['13', 'thirteen'], ['14', 'fourteen'], ['15', 'fifteen'], ['16', 'sixteen'], ['17', 'seventeen'], ['18', 'eighteen'], ['19', 'nineteen'], ['20', 'twenty'], ['30', 'thirty'], ['40', 'forty'], ['50', 'fifty'], ['60', 'sixty'], ['70', 'seventy'], ['80', 'eighty'], ['90', 'ninety'], ['100', 'one hundred']],
+  days: [['Monday', 'Thứ Hai'], ['Tuesday', 'Thứ Ba'], ['Wednesday', 'Thứ Tư'], ['Thursday', 'Thứ Năm'], ['Friday', 'Thứ Sáu'], ['Saturday', 'Thứ Bảy'], ['Sunday', 'Chủ nhật']],
+  months: [['January', 'Tháng 1'], ['February', 'Tháng 2'], ['March', 'Tháng 3'], ['April', 'Tháng 4'], ['May', 'Tháng 5'], ['June', 'Tháng 6'], ['July', 'Tháng 7'], ['August', 'Tháng 8'], ['September', 'Tháng 9'], ['October', 'Tháng 10'], ['November', 'Tháng 11'], ['December', 'Tháng 12']],
+  ordinals: [['1st', 'first'], ['2nd', 'second'], ['3rd', 'third'], ['4th', 'fourth'], ['5th', 'fifth'], ['6th', 'sixth'], ['7th', 'seventh'], ['8th', 'eighth'], ['9th', 'ninth'], ['10th', 'tenth'], ['11th', 'eleventh'], ['12th', 'twelfth']],
+  // [đại từ, tính từ sở hữu, câu ví dụ, nghĩa]
+  poss: [['I', 'my', 'This is my bag.', 'Đây là túi của tôi.'], ['you', 'your', 'Is this your bag?', 'Đây có phải túi của bạn không?'], ['he', 'his', 'His name is Nam.', 'Tên anh ấy là Nam.'], ['she', 'her', 'Her name is Mai.', 'Tên chị ấy là Mai.'], ['we', 'our', 'This is our room.', 'Đây là phòng của chúng tôi.'], ['they', 'their', 'Their names are Tom and Sara.', 'Tên của họ là Tom và Sara.']]
+};

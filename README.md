@@ -1,0 +1,78 @@
+# Nói được — bản thử (prototype)
+
+Ứng dụng web một trang giúp người Việt học tiếng Anh để giao tiếp. Không backend, không đăng nhập, không API trả phí. Hướng dẫn bằng tiếng Việt, ví dụ và nhiệm vụ bằng tiếng Anh tự nhiên.
+
+## Chạy thử
+- Cách nhanh nhất: mở `index.html` bằng trình duyệt (Chrome, Edge, Firefox, Safari).
+- Nên chạy qua máy chủ tĩnh để audio chắc chắn phát: `python3 -m http.server 8000` trong thư mục này, rồi mở `http://localhost:8000/`.
+- Giữ nguyên thư mục `assets/` cạnh `index.html` (chứa audio).
+- Không có bước cài đặt. Điện thoại: mở cùng địa chỉ trên mạng LAN, hoặc chép cả thư mục.
+
+## Cấu trúc
+- `index.html` — sản phẩm đã gộp HTML + CSS + JS. Các màn hình: Tổng quan, Lộ trình (35 chương; chương có bài học hiện trước, chương kế hoạch gập lại), trang chương, Từ vựng, Ôn tập, Tiến độ (kèm cài đặt, xóa dữ liệu).
+- `assets/audio/<khóa>.mp3` và `assets/audio/slow/<khóa>.mp3` — audio Kokoro tạo sẵn (giọng `af_heart`, bản thường và bản chậm 0.75).
+- `src/` — mã nguồn: `roadmap.js` (35 chương), `content_*.js` (nội dung bài), `illus.js` (minh họa SVG), `data/illustrations.json` + `assets/illus/` (manifest và file SVG), `app_*.js`, `style.css`.
+- `build/build.js` — gộp thành `index.html` và nhúng danh sách audio hiện có. Chạy: `node build/build.js`.
+- `data/pronunciation.json` — dữ liệu phát âm; `assets/pron/` — audio phát âm.
+- `tools/` — `pron.py` (kiểm tra/sinh audio phát âm), `texts.js` (xuất danh sách câu cần audio), `generate_audio.py` (tạo audio; có `--reverse` để chạy hai tiến trình song song), `lint_content.js` (kiểm tra cấu trúc và nội dung mọi chương), `e2e_chapters.py` (học thử toàn bộ bài và nhiệm vụ của các chương), `e2e_layout.py` (kiểm tra tràn ngang mobile/desktop), `sheet.js` (bảng minh họa), `e2e*.py` (kiểm thử Playwright; `e2e_card.py` kiểm tra thẻ tra cứu: đọc đúng nhịp, ưu tiên audio mẫu, nhịp bị cờ, vị trí trong màn hình, không có micro).
+
+## Phương pháp dạy đã cài
+- Bài học: mục tiêu “Tôi có thể…” → bối cảnh → nghe/đọc hiểu ý chính trước → cụm từ hữu ích (chunk, không danh sách Anh–Việt) → luyện có hỗ trợ (chọn, điền, sắp xếp, nối) → dùng tự do (viết câu) → phản hồi, thử lại → gặp lại cụm cũ → tự đánh giá mức tự tin.
+- Nhiệm vụ cuối chương: hội thoại rẽ nhánh có phản hồi và thử lại, có phần tự viết và tự đánh dấu “Tôi có thể…”. Gợi ý làm lại sau 7 và 30 ngày.
+- Ôn tập thích ứng: lịch ngày 1/3/7/14/30/60. Nhớ nhanh → giãn xa; nhớ chậm → sớm hơn; sai → có giải thích, đổi dạng câu hỏi, quay lại một lần sau vài thẻ (không lặp vô hạn). Nhiều hướng: hình→từ, nghĩa→từ, nghe→câu, tình huống→đáp lại, điền từ, gõ lại, tự nhớ từ hình. Theo dõi riêng “nhận ra” và “tự nhớ lại”.
+- Không khóa cứng, không điểm thưởng, không so sánh với người khác, không phạt khi bỏ ngày.
+
+## Nội dung thật và kế hoạch
+- **Cả 35 chương đều có bài học thật**: A0 5 chương, A1 6, A2 7, B1 6, B2 6, C1 5. Mỗi chương có 5 bài (mỗi bài: mục tiêu “Tôi có thể…”, bối cảnh, hội thoại có câu hỏi ý chính, 5–6 cụm từ hữu ích, các hoạt động đa dạng, một bài tự viết/nói theo mẫu) và một nhiệm vụ cuối chương (hội thoại 3–5 lượt có phản hồi nhẹ nhàng, phần tự viết, danh sách “Tôi có thể…” tự đánh dấu).
+- Nội dung nằm trong `src/content_*.js` (build tự nạp mọi file `content_NN.js`). Khi viết thêm chương: theo mẫu trong các file này, chạy `node tools/lint_content.js [mã chương]` (kiểm tra 5 bài, id, số cụm, hội thoại, đáp án, câu mẫu của bài tự viết phải qua chính các kiểm tra của nó, nhiệm vụ có đúng một lựa chọn tốt mỗi lượt…) rồi `python3 tools/e2e_chapters.py <mã chương>`.
+- Các chương 1.3 đến 5.5 có hình cảnh riêng (mỗi chương hai cảnh `scene:cNNa` / `scene:cNNb`, dùng cho bài 1, 3, 5 và bài 2, 4 cùng nhiệm vụ); riêng 1.3–5.5 còn có hình gợi nhớ cho từng cụm từ (785 hình, khóa `iCC_id`, như ở A0 và hai chương A1 đầu), tức là mọi chương đều có.
+- Bài tự viết có số điện thoại, địa chỉ, tuổi, ngày sinh, tên… tự hiện nhắc “Dùng thông tin giả lập” (nhận theo nội dung đề, xem `PRIV_RE` trong `src/app_ui.js`).
+
+## Audio
+- Hiện có **2.612 câu, mỗi câu có cả audio tốc độ tự nhiên và chậm (0.75)** (Kokoro, giọng `af_heart`), phủ toàn bộ 35 chương. Thêm câu mới thì chạy lại `tools/generate_audio.py` (có `--reverse` để chạy hai tiến trình song song, mỗi tiến trình khoảng 0,7–1 file/giây).
+- Audio không tự phát; không dùng TTS của trình duyệt. Thiếu file thì hiện “Chưa có audio”.
+- Lưu ý: audio được tạo máy, chưa có người nghe kiểm tra phát âm/nhấn nhá từng câu. Tên chữ cái trong bảng chữ cái đọc bằng cách đánh vần lại, nên nghe thử trước khi dùng thật.
+- Khu luyện nói chỉ có audio mẫu và thông báo: “Ứng dụng chưa tự nhận diện hoặc chấm phát âm. Bạn có thể nghe audio mẫu, tự đọc theo và nghe lại để luyện tập.” Không có nút ghi âm.
+- Thêm/tạo lại audio: sửa nội dung → `node tools/texts.js` → `pip install kokoro-onnx` + tải `kokoro-v1.0.onnx`, `voices-v1.0.bin` → `python3 tools/generate_audio.py --model <onnx> --voices <bin> --speed both` (bỏ qua file đã có; ~1–1,5 giây mỗi file trên CPU 2 nhân, nên toàn bộ vài nghìn câu cần khoảng 1–2 giờ) → `node build/build.js`. Tên file là hash của nội dung câu, nên chỉ ghép khi câu khớp đúng.
+
+## Tra cứu từ và luyện phát âm theo nhịp
+- Bấm (hoặc Enter/Space khi đang focus) vào một từ tiếng Anh có gạch chấm dưới trong hội thoại, cụm từ, từ vựng, nhiệm vụ để mở thẻ. Máy tính: thẻ nằm **cạnh từ được chọn** (bên phải, nếu hết chỗ thì bên trái, rồi dưới/trên), luôn nằm trọn trong cửa sổ và tự cuộn bên trong khi quá cao. Điện thoại (≤760px): bảng ở cuối màn hình (bottom sheet) cao tối đa 62% màn hình, trang tự cuộn để từ vẫn nhìn thấy. Cũng có thể bôi chọn một từ bằng chuột hoặc chạm giữ ở chữ tiếng Anh không bấm được. Đóng bằng nút ✕, phím Esc hoặc bấm ra ngoài.
+- **Thẻ gồm, theo thứ tự:** từ + IPA + nghĩa + nút đóng → các phần của từ (mỗi phần là một nút có biểu tượng loa; phần trọng âm gạch chân và có nhãn “trọng âm”; phần đang đọc đổi nền, hiện nhãn “Đang đọc” và biểu tượng nhấp nháy; phần chưa có âm riêng viền nét đứt, nhãn “chưa có âm riêng”) → nút lớn “Nghe cả từ” (đang đọc thì đổi thành “Đang đọc · nhấn để dừng”; khóa khi không có âm thanh nào) → mục “Hướng dẫn phát âm” (một dòng ngắn) → dòng nhắc “không chấm điểm” và tình trạng dữ liệu. Không còn mục “Hướng dẫn thêm”; mẹo âm khó (`tips`) vẫn nằm trong dữ liệu nhưng thẻ không hiển thị.
+- **Bấm một nhịp** là đọc ngay riêng nhịp đó bằng giọng đọc của trình duyệt (en-US), chỉ nhịp đang đọc được nổi bật. **“Nghe cả từ”**: nếu từ có file audio mẫu thật trong `assets/pron/` (kiểm tra bằng danh sách file lúc build) thì phát file đó (bản chậm khi chọn “Chậm vừa”); nếu không thì đọc cả từ bằng giọng trình duyệt; nếu cả hai đều không có thì ghi “Chưa có audio cho từ này”. Tốc độ lấy từ cài đặt luyện tập hiện có: Tự nhiên = 1, Chậm vừa = 0.6.
+- **Dữ liệu từng nhịp** (`data/pronunciation.json`): `syllables[{text, ipa, say, ph}]` (text hiển thị, ipa của nhịp, say là chữ gửi cho bộ đọc, ph là phiên âm dùng tạo audio mẫu), `stress`, `secondary_stress` (tuỳ chọn). Cách chia nhịp luôn do người biên soạn nhập, không suy từ chính tả. `say` không được là một chữ cái đơn.
+- **Đối chiếu `say` với IPA** (`python3 tools/pron.py audit`, thêm `--write` để ghi cờ vào JSON): bộ đọc của trình duyệt đọc theo chính tả, nên một nhịp yếu /ə/ viết thành `runt`, `dent`, `pen`, `bull` sẽ bị đọc thành /ʌ/, /ɛ/, /ʊ/ chứ không phải /ə/. Lệnh này bắt các lệch rõ ràng (nhịp /ə/ không có dạng “…uh…”, /ɚ/ không có “er/ur”, /ɪ/ viết thành “ee/ea”, /ʊ/ viết thành “uh”). Nhịp bị cờ có `say_check: "flagged"` + `say_issue`: thẻ **không** cho bấm đọc riêng nhịp đó, vẫn hiện chữ, IPA, trọng âm và báo “chưa có nội dung đọc khớp IPA”; “Nghe cả từ” vẫn dùng được. Hiện có **24 nhịp** bị cờ (ví dụ `different` nhịp 2 `/rənt/` ↔ `runt`; `table` nhịp 2 `/bəl/` ↔ `bull`; `student`, `open`, `london`…), liệt kê ở Tiến độ → Kiểm tra audio phát âm. Người biên soạn: sửa `say`, nghe thử, rồi đặt `say_check: "listened-ok"`. Công cụ không tự đoán cách đọc đúng và không đổi `data_check` hay `audio_review`.
+- **Từ một nhịp** hiện nhịp dưới dạng chữ (không bấm riêng) và dùng nút “Nghe cả từ”. Nhịp chưa có `say` hoặc bị cờ: hiện dạng chữ nét đứt, kèm một dòng giải thích.
+- **Trình duyệt không hỗ trợ giọng đọc** (hoặc chắc chắn không có giọng tiếng Anh): nhịp, IPA, trọng âm và hướng dẫn âm khó bằng chữ vẫn hiện, kèm dòng “Trình duyệt này không đọc riêng từng nhịp được”. Từ có file audio mẫu vẫn nghe cả từ được.
+- **Từ không có trong dữ liệu**: không đoán nghĩa hay chia nhịp; thẻ ghi “Từ này chưa có hướng dẫn phát âm chi tiết”, dữ liệu cần được bổ sung. 10 tên riêng tiếng Việt (`kind: vi-name`) chỉ có chú thích, không có hướng dẫn tiếng Anh.
+- **Dữ liệu hiện có (1.969 mục)**: 25 từ mẫu `data_check: cross-checked`; 235 mục `espeak-derived` do người biên soạn chia nhịp (A0–A1 đầu); **1.699 mục mới `espeak-derived` + `split_source: rule-based`** cho các chương sau, phủ mọi từ hiện xuất hiện trong bài (đã quét thật bằng cách học thử cả 35 chương: 1.925 từ bấm được, không từ nào thiếu); 10 tên riêng tiếng Việt chỉ có chú thích. Với 1.699 mục mới: nghĩa tiếng Việt do mình viết (`tools/pron_auto_vi.txt`), phiên âm và trọng âm lấy từ espeak-ng, **phần tách nhịp do quy tắc máy đề xuất** (`tools/pron_auto.py`; tách chữ bằng pyphen hoặc bảng viết tay `tools/pron_auto_ortho.txt`), chưa ai đối chiếu từ điển hay nghe lại; 28 mục chỉnh tay (`ph_override`). Các nhịp của những mục này đã có `say` (chữ để bộ đọc của trình duyệt đọc riêng từng nhịp, kèm `say_source: rule-based`) do `tools/pron_say.py` đề xuất: mỗi chữ được thử ngược bằng espeak-ng và chỉ nhận khi phiên âm thu được trùng `ph` của nhịp (bước kiểm máy, không phải người nghe). 2.655/2.766 nhịp khớp bước kiểm máy; 111 nhịp còn lại (chủ yếu nguyên âm ngắn đứng riêng như /ɪ/, /ɛ/) không tìm được chữ đọc khớp nên vẫn hiện nét đứt và dùng “Nghe cả từ”. Nguyên âm yếu /ə/ được viết dạng “uh…”. Thẻ có ghi chú “do máy đề xuất, chưa có người nghe lại”; không đặt `say_check: listened-ok` nếu chưa có người nghe. Thêm từ mới: thêm nghĩa vào `tools/pron_auto_vi.txt` rồi chạy `python3 tools/pron_auto_add.py <model.onnx> <voices.bin>`, sau đó `python3 tools/pron.py validate`. Trạng thái không bao giờ được app tự nâng. Một số mục có `ph_override` (chỉnh tay cho đúng giọng Anh-Mỹ, cần người nghe xem lại). Mẹo âm khó (`tips`) sinh tự động từ phiên âm, chưa được giáo viên duyệt.
+- **Audio mẫu**: 25 từ có file trong `assets/pron/en-US/<từ>/` (từng nhịp, cả từ, cả từ chậm, câu ví dụ), `audio_review: unreviewed` (chưa có người nghe). Thẻ tra cứu phát file cả từ khi có (như trên); file từng nhịp chỉ dùng ở trang kiểm tra. Muốn nghe thử, mở **Tiến độ → Kiểm tra audio phát âm** (`#/pron-check`, kèm bảng tình trạng dữ liệu đếm từ JSON thật); sau khi nghe, đổi `audio_review` thành `reviewed` trong JSON.
+- **Thêm từ mới**: thêm mục vào JSON (`word, vi, syllables[text,ipa,say,ph], stress, data_check, audio_review, audio: null`) hoặc thêm vào `tools/pron_seed.py`; chạy `python3 tools/pron.py validate`. Tạo audio Kokoro (tuỳ chọn): `python3 tools/pron.py sync` rồi `python3 tools/pron.py generate --model kokoro-v1.0.onnx --voices voices-v1.0.bin --words tu_moi`, nghe thử ở `#/pron-check`, rồi `node build/build.js`.
+
+## Hình minh họa, nhân vật và icon
+- **Phong cách:** editorial vector ấm, khớp giao diện (kem, mận, bạc hà, vàng). Nét viền mực mận 2 đơn vị, tô phẳng, một điểm tập trung, nền một màu nhạt, **không có chữ trong hình** (build báo lỗi nếu SVG có `<text>`). Dấu hiệu luôn đi kèm hình dạng, không chỉ dựa vào màu (✓, ✕, ?, vòng khoanh).
+- **1021 hình** dựng bằng mã trong `src/illus.js`, dùng chung một khung người và 9 nhân vật (Lan, Anna, Tom, Minh, Mai, Ben, Kim, Sara, Bé) với màu áo, tóc, da, kính cố định. Mô tả từng nhân vật nằm ở `data/characters.json`. Bảng màu: `Illus.PALETTE`.
+- **Manifest** `data/illustrations.json` (sinh bằng `node tools/illus_export.js`): đường dẫn, bài học, từ/cụm từ gợi nhớ, mô tả `alt`, nhân vật xuất hiện, ghi chú phong cách, cộng với quy tắc chung, bảng màu và character sheet. Alt viết tay trong `tools/illus_alt.json` (mô tả điều nhìn thấy, không chỉ dịch từ).
+- **File SVG độc lập** trong `assets/illus/`, đặt tên `<cấp>-ch<chương>-l<bài>|task|story-<scene|word|phrase|support>-<tên>.svg`, ví dụ `a0-ch01-l1-word-wave.svg`. Mỗi file có `<title>`. Ứng dụng vẫn vẽ hình trực tiếp bằng mã (không tải file) nên chạy offline từ một `index.html`; file SVG dùng để tái sử dụng và chỉnh sửa.
+- **Khi thiếu hình:** thẻ “Chưa có hình” nét đứt, tỉ lệ 4:3, đúng bảng màu, có tên truy cập; không có ảnh lỗi hay khoảng trống lớn.
+- **Văn bản thay thế:** mỗi hình có `aria-label` lấy từ manifest. Trong bài ghép hình – từ, mô tả chỉ nêu điều nhìn thấy nên không lộ đáp án trực tiếp.
+- **Icon** (`ICON` trong `src/app_core.js`, 11 icon, lưới 24, nét 2,3): nghe, nghe chậm, xem nghĩa, luyện tập, cần ôn, hoàn thành, đúng, sai/đóng, gợi ý, quay lại, chưa có hình. Icon ẩn với trình đọc màn hình và luôn đi kèm nhãn chữ. Không dùng emoji thay icon.
+- **Thư viện hình** trong ứng dụng: **Tiến độ → Cài đặt → Mở thư viện hình** (`#/art`): quy tắc, bảng màu, character sheet (ba cảm xúc mỗi nhân vật), bộ icon, toàn bộ hình theo chương kèm tên file và alt.
+- **Thêm hình mới:** viết hàm dựng trong `illus.js` bằng `pp()`, `bub()`, `OB.*`; gán `img` cho mục học; thêm alt vào `tools/illus_alt.json`; chạy `node tools/illus_export.js` rồi `node build/build.js` (build kiểm tra đủ alt, không chữ trong hình, manifest khớp nội dung).
+
+## Dữ liệu và xóa tiến độ
+Tiến độ, lịch ôn, ghi chú lưu trong `localStorage` (khóa `noiduoc.proto.v1`) trên trình duyệt. Xóa: **Tiến độ → Cài đặt và dữ liệu → Xóa dữ liệu dùng thử → Có, xóa hết**; hoặc DevTools → Application → Local Storage → xóa khóa trên. Cũng ở đó có nút “+1 ngày” để giả lập lịch ôn.
+
+## Giới hạn
+Không nhận diện hay chấm phát âm, không hội thoại AI. Phần tự viết chỉ kiểm tra từ khóa/cấu trúc đơn giản. Minh họa SVG mới được kiểm ở kích thước nhỏ qua ảnh chụp. Chưa kiểm thử trên thiết bị thật và trình đọc màn hình. Nội dung các chương 1.3–5.5 do mình soạn cho bản thử: cần người có chuyên môn đọc lại cho tự nhiên và chính xác; lý do khi trả lời sai ở nhiều câu còn chung chung; audio tạo máy và chưa có người nghe lại; hình gợi nhớ cho các cụm từ ở B2/C1 là ẩn dụ đơn giản (cân, dấu hỏi, biểu đồ…), chưa mạnh bằng hình của từ cụ thể.
+
+## Giao diện (v3)
+- Tổng quan: một nút chính (tiếp tục / bài kế tiếp), khung “Hôm nay” (số cụm đến hạn + mục tiêu hiện tại), 6 ô cấp độ rút gọn và liên kết sang Lộ trình đầy đủ.
+- Lộ trình: mỗi cấp độ là một mục thu/mở (chỉ cấp đang học mở sẵn); trang chương có nút “Tiếp tục/Bắt đầu” ở đầu.
+- Tiến độ: chỉ liệt kê chương đã bắt đầu, các chương còn lại gom trong mục thu gọn; Cài đặt nằm cuối trang, “Công cụ cho người biên soạn” (giả lập ngày, kiểm tra phiên âm, thư viện hình) nằm trong mục thu gọn.
+- Không đổi khóa localStorage, dữ liệu, tuyến hash hay thuật toán ôn tập.
+
+## Đưa lên GitHub Pages
+- Site là tĩnh: chỉ cần `index.html` + thư mục `assets/` (audio, hình, phát âm). `data/`, `src/`, `build/`, `tools/` là nguồn và công cụ biên soạn; có thể để trong repo, không ảnh hưởng khi chạy.
+- Repo có hơn 6.500 file, nên **không kéo-thả qua web được** (giới hạn 100 file mỗi lần); hãy dùng `git` hoặc GitHub Desktop: `git init`, `git add .`, `git commit`, `git branch -M main`, `git remote add origin <url>`, `git push -u origin main`.
+- Bật Pages: Settings → Pages → Source: *Deploy from a branch* → `main` / `/ (root)`. File `.nojekyll` đã có sẵn. Đường dẫn trong site đều là tương đối nên chạy được ở dạng `https://<tên>.github.io/<repo>/`.
+- Sau khi sửa `src/` hoặc `data/`, luôn chạy `node build/build.js` trước khi commit để `index.html` được cập nhật.
